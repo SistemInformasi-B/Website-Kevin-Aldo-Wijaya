@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scientific Notation Scanner - Kevin Wijaya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       STUDENT CARD — Kevin Wijaya
+  ══════════════════════════════════════ -->
+  <div class="student-card">
+    <div class="sc-top">
+      <span class="sc-top-title">✦ Identitas Mahasiswa ✦</span>
+      <div class="sc-dots">
+        <div class="sc-dot"></div>
+        <div class="sc-dot"></div>
+        <div class="sc-dot"></div>
+      </div>
+    </div>
+
+    <div class="sc-body">
+      <div class="sc-avatar">👨‍💻</div>
+      <div class="sc-info">
+        <div class="sc-lbl">Nama Lengkap</div>
+        <div class="sc-name">Kevin Wijaya</div>
+        <div class="sc-row">
+          <div class="sc-lbl" style="margin:0">NIM</div>
+          <div class="sc-nim">241011060035</div>
+        </div>
+        <div class="sc-detail-row">
+          <div class="sc-detail-item">
+            <span class="sc-detail-label">Program Studi</span>
+            <span class="sc-detail-val">Sistem Informasi</span>
+          </div>
+          <div class="sc-detail-item">
+            <span class="sc-detail-label">Mata Kuliah</span>
+            <span class="sc-detail-val">Teori Bahasa &amp; Automata</span>
+          </div>
+          <div class="sc-detail-item">
+            <span class="sc-detail-label">Semester</span>
+            <span class="sc-detail-val">4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-bottom">
+      <span class="sc-course">Teori Bahasa &amp; Automata · Universitas Sam Ratulangi</span>
+      <span class="sc-year"></span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <div class="eyebrow">Math Tool</div>
+  <h1>Scientific<br><em>Notation</em> Scanner</h1>
+  <p class="subtitle">Deteksi format notasi ilmiah secara instan</p>
+
+  <!-- ══════════════════════════════════════
+       MAIN PANEL
+  ══════════════════════════════════════ -->
+  <div class="panel">
+
+    <!-- Input -->
+    <div class="input-area">
+      <span class="input-label">Masukkan angka</span>
+      <div class="input-wrap">
+        <input
+          type="text"
+          id="inp"
+          placeholder="cth: 3.5e4 atau 7.51e-9"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="run-btn" onclick="run()">Run →</button>
+      </div>
+    </div>
+
+    <!-- Result split -->
+    <div class="result-area">
+      <div class="result-left">
+        <div class="verdict-label">Input</div>
+        <div class="input-echo" id="echo" style="color:var(--ink-faint)">—</div>
+      </div>
+      <div class="result-right" id="rright">
+        <div class="status-chip" id="schip"></div>
+        <div class="verdict-word" id="vword">—</div>
+        <div class="verdict-sub" id="vsub"></div>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="examples">
+      <div class="ex-col">
+        <div class="ex-title v">✓ Valid</div>
+        <div class="ex-chips">
+          <span class="chip v" onclick="tryEx('3e2')">3e2</span>
+          <span class="chip v" onclick="tryEx('7.51e-9')">7.51e-9</span>
+          <span class="chip v" onclick="tryEx('3.5e4')">3.5e4</span>
+          <span class="chip v" onclick="tryEx('-5.3e4')">-5.3e4</span>
+          <span class="chip v" onclick="tryEx('9.87e2')">9.87e2</span>
+        </div>
+      </div>
+      <div class="ex-col">
+        <div class="ex-title x">✗ Tidak valid</div>
+        <div class="ex-chips">
+          <span class="chip x" onclick="tryEx('300')">300</span>
+          <span class="chip x" onclick="tryEx('4321.768')">4321.768</span>
+          <span class="chip x" onclick="tryEx('0.2')">0.2</span>
+          <span class="chip x" onclick="tryEx('10')">10</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.panel -->
+
+  <div class="footer-line">Format: a.bce±n &nbsp;·&nbsp; digit pertama 1–9 &nbsp;·&nbsp; tekan Enter atau klik Run</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
